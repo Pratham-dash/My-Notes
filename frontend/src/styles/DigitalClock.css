@@ -64,30 +64,50 @@
 
 @media (max-width: 768px) {
   .digital-clock {
-    padding: 15px 25px;
-    top: 20px;
+    padding: 12px 24px;
+    top: 16px;
+    border-radius: 10px;
   }
   
   .digit {
     font-size: 32px;
-    padding: 3px 8px;
-    min-width: 30px;
+    padding: 0 4px;
+    min-width: 28px;
   }
   
   .colon {
     font-size: 32px;
+    margin: 0 1px;
   }
 }
 
 @media (max-width: 480px) {
   .digital-clock {
     padding: 10px 20px;
+    top: 12px;
+    border-radius: 8px;
+  }
+  
+  .digit {
+    font-size: 28px;
+    padding: 0 3px;
+    min-width: 24px;
+  }
+  
+  .colon {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 360px) {
+  .digital-clock {
+    padding: 8px 16px;
   }
   
   .digit {
     font-size: 24px;
-    padding: 2px 6px;
-    min-width: 24px;
+    padding: 0 2px;
+    min-width: 20px;
   }
   
   .colon {

@@ -6,8 +6,9 @@ import { noteAPI, summaryAPI, getErrorMessage } from '../services/api';
 import AuthPage from '../pages/AuthPage';
 import NoteEditor from './NoteEditor';
 import HistorySidebar from './HistorySidebar';
+import TimeSidebar from './TimeSidebar';
 import SummaryDisplay from '../pages/SummaryDisplay';
-import DigitalClock from './DigitalClock';
+import { Clock } from 'lucide-react';
 import '../styles/App.css';
 
 // DEVELOPMENT MODE - Bypass authentication
@@ -26,6 +27,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [timeSidebarOpen, setTimeSidebarOpen] = useState(false);
   const sidebarTimeoutRef = useRef(null);
 
   useEffect(() => {
@@ -187,9 +189,6 @@ export default function App() {
     return <AuthPage onAuthSuccess={handleAuthSuccess} />;
   }
 
-  const dayName = format(selectedDate, 'EEEE').toUpperCase();
-  const dateStr = format(selectedDate, 'MMMM d, yyyy');
-
   return (
     <div className="app-redesigned">
       <button 
@@ -201,12 +200,13 @@ export default function App() {
         <span></span>
       </button>
       
-      <DigitalClock />
-      
-      <div className="date-display">
-        <div className="day-name">{dayName}</div>
-        <div className="date-text">{dateStr}</div>
-      </div>
+      <button 
+        className={`clock-menu ${timeSidebarOpen ? 'hidden' : ''}`} 
+        onClick={() => setTimeSidebarOpen(!timeSidebarOpen)}
+        title="View Time & Date"
+      >
+        <Clock size={24} />
+      </button>
       
       <HistorySidebar
         isOpen={sidebarOpen}
@@ -219,6 +219,13 @@ export default function App() {
         onLogout={handleLogout}
         user={user}
       />
+      
+      <TimeSidebar
+        isOpen={timeSidebarOpen}
+        onClose={() => setTimeSidebarOpen(false)}
+        selectedDate={selectedDate}
+      />
+      
       <div className="main-content">
         {error && (
           <div className="alert alert-error">
